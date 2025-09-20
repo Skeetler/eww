@@ -1,0 +1,34 @@
+@import "./styles/clock.scss";
+@import "./styles/network.scss"
+@import "./styles/ram.scss"
+@import "./styles/procmon.scss"
+
+* { all: unset; }
+
+.widget-box {
+  background-color: rgba(30, 30, 46, 0.7);
+  padding: 10px;
+  border-radius: 8px;
+  opacity: 80;
+  border: 1px solid rgba(69, 71, 90, 0.3);
+
+}
+
+.regular-text {
+  color: #cdd6f4;
+  font-family: "JetBrains Mono";
+  font-size: 14px;
+}
+
+tooltip {
+  background-color: rgba(30, 30, 46, 0.9);
+  color: #cdd6f4;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: "JetBrains Mono";
+  font-size: 12px;
+}
+
+tooltip label {
+  color: #cdd6f4;
+}

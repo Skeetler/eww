@@ -1,0 +1,53 @@
+.procmon-box {
+  min-width: 300px;
+  padding: 2px 4px;
+}
+
+.procmon-header {
+  color: #88c0d0;
+  font-weight: bold;
+  margin: 0 0 2px 0;
+  padding: 0 0 10px 0;
+}
+
+.procmon-header-row {
+  margin: 0 0 1px 0;
+  border-bottom: 1px solid #4c566a;
+  padding: 0 0 5px 0;
+}
+
+.procmon-header-label {
+  min-width: 60px;
+  color: #88c0d0;
+  font-weight: bold;
+  font-size: 11px;
+  
+  &:first-child {
+    min-width: 120px;
+  }
+}
+
+.procmon-row {
+  margin: 0px;
+}
+
+.procmon-name, .procmon-cpu, .procmon-ram {
+  font-size: 11px;
+  margin: 0;
+  padding: 0;
+}
+
+.procmon-name {
+  min-width: 120px;
+  color: #a3be8c;
+}
+
+.procmon-cpu {
+  min-width: 60px;
+  color: #bf616a;
+}
+
+.procmon-ram {
+  min-width: 60px;
+  color: #d08770;
+}

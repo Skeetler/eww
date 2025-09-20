@@ -1,0 +1,59 @@
+(defpoll current_workspace :interval "200ms" :initial "1"
+  `hyprctl monitors -j | jq -r '.[0].activeWorkspace.id' | tr -d '\n'`)
+
+(defpoll network-icon :interval "1s"
+  `ip link | grep -E '^[0-9]+: (enp|wlan|eth).*state UP' -q && echo "YAY" || echo "NOO:("`)
+
+(include "./widgets/clock.yuck")
+(include "./widgets/network.yuck")
+(include "./widgets/ram.yuck")
+(include "./widgets/procmon.yuck")
+
+
+(defwindow clock
+  :monitor 0
+  :geometry (geometry :x "10px"
+                      :y "10px"
+                      :width "120px"
+                      :height "50px"
+                      :anchor "top right")
+  :stacking "bg"
+  :windowtype "dock"
+  (clock-widget))
+
+(defwindow network
+  :monitor 0
+  :geometry (geometry :x "150px"
+                      :y "10px"
+                      :width "350px"
+                      :height "50px"
+                      :anchor "top right")
+  :stacking "bg"
+  :windowtype "dock"
+  :wm-ignore false
+  :exclusive true
+  :reserve (struts :distance "30px" :side "top")
+  (network-widget))
+
+(defwindow ram
+  :monitor 0
+  :geometry (geometry :x "520px"
+                      :y "10px"
+                      :width "350px"
+                      :height "50px"
+                      :anchor "top right")
+  :stacking "bg"
+  :windowtype "dock"
+  (ram-widget))
+
+(defwindow procmon
+  :monitor 0
+  :geometry (geometry :x "10px" 
+                      :y "10px" 
+                      :width "260px" 
+                      :height "310px" 
+                      :anchor "top left")
+  :stacking "bg"
+  :windowtype "dock"
+  :wm-ignore true
+  (procmon-widget))

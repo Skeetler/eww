@@ -1,0 +1,29 @@
+(defpoll procmon-data :interval "5s" :initial "[{}]" "bash ~/.config/eww/scripts/procmon.sh")
+
+(defwidget procmon-widget []
+  (box :class "widget-box procmon-box"
+       :orientation "v"
+       :visible {current_workspace == "1"}
+       :space-evenly false
+
+       (label :class "regular-text procmon-header" :text "PROCESS MONITOR")
+       
+       (box :class "procmon-header-row" :orientation "h" :spacing 8
+            (label :class "regular-text procmon-header-label" :text "PROCESS")
+        (button :class "regular-text"
+                :onclick "jq '.procmon.sort=\"cpu\"' ~/.config/eww/config.json > /tmp/config.json && mv /tmp/config.json ~/.config/eww/config.json && eww update procmon-data=\"$(bash ~/.config/eww/scripts/procmon.sh cpu)\""
+                        (label :class "regular-text procmon-header-label" :text "CPU (%)"))
+        (button :class "procmon-sort-button"
+         :onclick "jq --arg sort rss '.procmon.sort = $sort' ~/.config/eww/config.json > /tmp/config.json && mv /tmp/config.json ~/.config/eww/config.json && eww update procmon-data=\"$(bash ~/.config/eww/scripts/procmon.sh rss)\""
+                (label :class "regular-text procmon-header-label" :text "RAM (GBs)")))
+
+   (scroll :vscroll true
+           :hscroll false
+           :vexpand true
+     (box :orientation "v"
+          :space-evenly false
+      (for entry in procmon-data
+        (box :class "procmon-row" :orientation "h" :spacing 8
+             (label :class "regular-text procmon-name" :text `${entry.name} ${entry.count > 1 ? `(${entry.count})` : ''} `)
+             (label :class "regular-text procmon-cpu" :text {entry.cpu})
+             (label :class "regular-text procmon-ram" :text {entry.ram})))))))

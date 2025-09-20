@@ -1,0 +1,21 @@
+(defwidget network-widget []
+  (box :class "widget-box"
+       :visible {current_workspace == "1"}
+       :orientation "h"
+       :spacing 1
+    (label :text network-icon
+           :class {network-icon == "YAY" ? "network-icon" : "no-network-icon"})
+    (label :text network-speed
+           :class "regular-text")
+    (label :text speedtest-result
+           :class "regular-text"
+           :tooltip speedtest-time)))
+    
+(defpoll speedtest-result :interval "60s" :initial "nothing yet"
+  `head -1 ~/.cache/speedtest-result 2>/dev/null || echo "nothing yet"`)    
+
+(defpoll speedtest-time :interval "60s" :initial "Never"
+  `tail -1 ~/.cache/speedtest-result 2>/dev/null || echo "Never"`)
+
+(defpoll network-speed :interval "2s"
+  `~/.config/eww/scripts/netspeed.sh`)

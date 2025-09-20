@@ -1,0 +1,21 @@
+(defwidget ram-widget []
+  (box :class "widget-box"
+       :visible {current_workspace == "1"}
+       :orientation "h"
+       :spacing 0
+    (overlay
+      (progress :value ram-percent
+                :class "ram-progress"
+                :orientation "h")
+      (box :orientation "h"
+           :spacing 5
+           :class "ram-text-overlay"
+        (label :text "RAM"
+               :class "ram-label")
+        (label :text ram-usage
+               :class "regular-text")))))
+
+(defpoll ram-usage :interval "2s"
+  `free -h | awk '/^Mem:/ {print $3 "/" $2}'`)
+(deflisten ram-percent :initial "0"
+  `while true; do free | awk '/^Mem:/ {print int($3/$2 * 100)}'; sleep 2; done`)

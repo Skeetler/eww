@@ -1,0 +1,33 @@
+.ram-box {
+  background-color: rgba(30, 30, 46, 0.8);
+  padding: 10px;
+  border-radius: 8px;
+  min-width: 150px;
+}
+
+.ram-text-overlay {
+  padding: 4px 10px 10px 8px;
+}
+
+.ram-label {
+  color: #f38ba8;
+  font-family: "JetBrains Mono";
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.ram-progress {
+  background-color: rgba(69, 71, 90, 0.5);
+  min-height: 4px;
+  border-radius: 4px;
+}
+
+.ram-progress trough {
+  background-color: rgba(69, 71, 90, 0.5);
+  border-radius: 4px;
+}
+
+.ram-progress progress {
+  background-color: #f38ba8;
+  border-radius: 4px;
+}
