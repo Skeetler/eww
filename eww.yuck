@@ -23,7 +23,7 @@
 
 (defwindow network
   :monitor 0
-  :geometry (geometry :x "220px"
+  :geometry (geometry :x "150px"
                       :y "10px"
                       :width "350px"
                       :height "50px"
@@ -37,7 +37,7 @@
 
 (defwindow ram
   :monitor 0
-  :geometry (geometry :x "620px"
+  :geometry (geometry :x "520px"
                       :y "10px"
                       :width "350px"
                       :height "50px"
