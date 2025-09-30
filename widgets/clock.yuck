@@ -1,6 +1,5 @@
 (defwidget clock-widget []
   (box :class "widget-box"
-       :visible {current_workspace == "1"}
        :orientation "h"
        :spacing 0
     (label :text time
@@ -9,3 +8,6 @@
 
 (defpoll time :interval "1s"
   `date '+%H:%M'`)
+
+(defpoll widget_mode_active :interval "100ms"
+  `[ -f /tmp/widget_mode ] && echo true || echo false`)

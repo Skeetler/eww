@@ -3,7 +3,6 @@
 (defwidget procmon-widget []
   (box :class "widget-box procmon-box"
        :orientation "v"
-       :visible {current_workspace == "1"}
        :space-evenly false
 
        (label :class "regular-text procmon-header" :text "PROCESS MONITOR")
@@ -24,6 +23,6 @@
           :space-evenly false
       (for entry in procmon-data
         (box :class "procmon-row" :orientation "h" :spacing 8
-             (label :class "regular-text procmon-name" :text `${entry.name} ${entry.count > 1 ? `(${entry.count})` : ''} `)
-             (label :class "regular-text procmon-cpu" :text {entry.cpu})
-             (label :class "regular-text procmon-ram" :text {entry.ram})))))))
+         (label :class "regular-text procmon-name" :text `${entry.name} ${(entry.count ?: 0) > 1 ? `(${entry.count})` : ''} `)
+         (label :class "regular-text procmon-cpu" :text {entry.cpu})
+         (label :class "regular-text procmon-ram" :text {entry.ram})))))))

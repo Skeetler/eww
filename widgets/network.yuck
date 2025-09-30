@@ -1,6 +1,5 @@
 (defwidget network-widget []
   (box :class "widget-box"
-       :visible {current_workspace == "1"}
        :orientation "h"
        :spacing 1
     (label :text network-icon

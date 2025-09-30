@@ -1,6 +1,5 @@
 (defwidget ram-widget []
   (box :class "widget-box"
-       :visible {current_workspace == "1"}
        :orientation "h"
        :spacing 0
     (overlay
