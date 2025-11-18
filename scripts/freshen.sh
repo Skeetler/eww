@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-notify-send "Freshen" "Starting..."
+notify-send "Cleaning!"
 
 pkill -f steamwebhelper && pkill steam
 pkill zen-bin
@@ -24,4 +24,4 @@ hyprctl dispatch exec "[workspace 4 silent] zen-browser"
 hyprctl dispatch exec "[workspace 10 silent] vesktop"
 hyprctl dispatch exec "[workspace 10 silent] Telegram"
 
-notify-send "Freshen" "Done"
+notify-send "Ready!"

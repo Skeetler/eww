@@ -6,21 +6,25 @@ else
     SORT_OPTION="rss"
 fi 
 
-ps -eo pid=,comm=,%cpu=,rss= --sort="-${SORT_OPTION}" \
+ps -eo uid=,comm=,%cpu=,rss= --sort="-${SORT_OPTION}" \
   | awk '$3 > 0.01 || $4 > 1024 {
-      printf "%s %.1f %.1f\n", $2, $3, $4/1048576
+      printf "%s %s %.1f %.1f\n", $1, $2, $3, $4/1048576
     }' \
-  | jq -R -s -c '
-      split("\n")
-      | map(select(length > 0))
-      | map(split(" ") | {name: .[0], cpu: (.[1] | tonumber), ram: (.[2] | tonumber)})
+  | jq -R -s -c --arg sysprocs "Hyprland|mako|eww|at-spi|pipewire|Xwayland|dconf|systemd|dbus|wireplumber|awk|jq|ps|sd-pam|sh|bash|zsh|sleep|grep|WebKit|wl-|xdg-" '
+      split("\n") | map(select(length > 0))
+      | map(split(" ") | {uid: (.[0] | tonumber), name: .[1], cpu: (.[2] | tonumber), ram: (.[3] | tonumber)})
       | group_by(.name)
       | map({
-          name: .[0].name,
-          cpu: (map(.cpu) | add * 10 | round / 10),
-          ram: (map(.ram) | add * 10 | round / 10),
-          count: length
+          uid: .[0].uid, 
+          name: .[0].name, 
+          cpu: (map(.cpu) | add * 10 | round / 10), 
+          ram: (map(.ram) | add * 10 | round / 10), 
+          count: length,
+          is_system: (.[0].uid < 1000 or (.[0].name | test($sysprocs)))
         })
       | sort_by(-.ram)
-      | .[0:20]
+      | ([.[] | select(.is_system == false)] | .[0:20]) 
+        + [{name: "_________", cpu: "___", ram: "___", count: 0}]
+        + ([.[] | select(.is_system == true)] | .[0:10])
+      | map(del(.uid, .is_system))
     '

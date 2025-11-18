@@ -1,0 +1,9 @@
+.diamond {
+  font-size:35px;
+}
+
+.diamond.current {
+  border: 1px solid white;
+  padding: 2px 4px;
+  border-radius: 3px;
+}

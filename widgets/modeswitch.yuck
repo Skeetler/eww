@@ -1,0 +1,9 @@
+(defwidget modeswitch-widget []
+  (box :class "widget-box"
+       :orientation "h"
+       :spacing 0
+    (button :class "standard-button" :tooltip "ciao" :onclick "~/.config/eww/scripts/clear.sh" (label :text "CLEAR 󰃢"))
+    (button :class "standard-button" :onclick "~/.config/eww/scripts/freshen.sh" (label :text "EDC "))
+   (button :class "standard-button" :onclick "~/.config/eww/scripts/gamingmode.sh" (label :text "GAMEING "))
+   (button :class "standard-button" :onclick "systemctl suspend" (label :text "SUS 󰒲"))))
+   

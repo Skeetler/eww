@@ -1,0 +1,13 @@
+(defpoll wsdata :interval "2s" :initial "[]"
+  `~/.config/eww/scripts/wsmonitor.sh`)
+
+(deflisten currentws :initial "1"
+  `~/.config/eww/scripts/workspace-listen.sh`)
+
+(defwidget wsmonitor-widget []
+  (box :class "widget-box" :spacing 4
+    (label :visible false :text currentws)
+    (for ws in wsdata
+      (label :class {ws.id == currentws ? "diamond current" : "diamond"}
+             :tooltip {ws.apps}
+             :text {ws.apps != "" ? "⬥" : "⬦"}))))

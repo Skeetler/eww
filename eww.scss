@@ -2,8 +2,12 @@
 @import "./styles/network.scss"
 @import "./styles/ram.scss"
 @import "./styles/procmon.scss"
+@import "./styles/wsmonitor.scss"
 
-* { all: unset; }
+* { 
+    all: unset;
+    font-family: "JetBrainsMono NF";
+  }
 
 .widget-box {
   background-color: rgba(30, 30, 46, 0.7);
@@ -11,7 +15,17 @@
   border-radius: 8px;
   opacity: 80;
   border: 1px solid rgba(69, 71, 90, 0.3);
+}
 
+.standard-button {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin: 4px;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
 }
 
 .regular-text {

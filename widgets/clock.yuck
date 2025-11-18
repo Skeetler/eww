@@ -3,8 +3,8 @@
        :orientation "h"
        :spacing 0
     (label :text time
-           :class "clock-text")
-    (button :onclick "systemctl suspend" (label :text "SUS"))))
+           :class "clock-text")))
+   
 
 (defpoll time :interval "1s"
   `date '+%H:%M'`)
